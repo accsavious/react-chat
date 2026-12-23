@@ -1,21 +1,40 @@
-import './App.css'
-import { Routes } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
+import "./App.css";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import ChatPage from "./pages/ChatPage";
+import AuthProvider from "./contexts/AuthContext";
+import RoomProvider from "./contexts/RoomContext";
+import ChatProvider from "./contexts/ChatContext";
+
+const queryClient = new QueryClient();
 
 function App() {
-
-
   return (
-    <div className='flex justify-center justify-items-center'>
-      <div className="aura">
-        <div className="card bg-base-100">
-          <div className="card-body">
-            <p>This card has aura</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <BrowserRouter>
+          <AuthProvider>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <RoomProvider>
+                    <ChatProvider>
+                      <ChatPage />
+                    </ChatProvider>
+                  </RoomProvider>
+                }
+              />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+            </Routes>
+          </AuthProvider>
+        </BrowserRouter>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
 
-export default App
+export default App;
